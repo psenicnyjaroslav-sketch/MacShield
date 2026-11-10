@@ -76,9 +76,12 @@ struct MainView: View {
             Label(model.monitorOn ? "Слежение: работает" : "Слежение: выключено",
                   systemImage: model.monitorOn ? "eye.fill" : "eye.slash")
                 .foregroundColor(model.monitorOn ? Color(nsColor: .systemGreen) : Color(nsColor: .systemOrange))
+                .fixedSize()
             Label("Уведомления: \(model.notifyText)", systemImage: "bell")
                 .foregroundColor(model.notifyText == "не настроены" ? Color(nsColor: .systemOrange) : Color(nsColor: .systemGreen))
+                .fixedSize()
             Label("В карантине: \(model.quarantineCount)", systemImage: "archivebox")
+                .fixedSize()
             Label("Mac: \(MacHost.name)", systemImage: "laptopcomputer")
                 .truncationMode(.middle)
                 .frame(maxWidth: 220, alignment: .leading)
