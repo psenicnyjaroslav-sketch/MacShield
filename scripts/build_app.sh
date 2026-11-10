@@ -1,6 +1,6 @@
 #!/bin/bash
 # Сборка MacShield.app, ZIP и DMG (только на macOS; нужны Xcode или Command Line Tools).
-#   scripts/build_app.sh            — сборка для Apple Silicon (arm64)
+#   scripts/build_app.sh            — универсальная сборка (Apple Silicon + Intel)
 # Результат: build/MacShield.app, build/MacShield-<версия>.zip, build/MacShield-<версия>.dmg
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,11 +9,17 @@ VERSION=$(sed -nE 's/^public let MacShieldVersion = "([^"]+)".*/\1/p' Sources/Ma
 BUILD=${GITHUB_RUN_NUMBER:-$(date +%Y%m%d%H%M)}
 echo "== MacShield $VERSION (сборка $BUILD)"
 
-swift build -c release --arch arm64 --product MacShield
-BIN="$(swift build -c release --arch arm64 --show-bin-path)/MacShield"
+# универсальная программа: Apple Silicon (arm64) + Intel (x86_64)
+for A in arm64 x86_64; do swift build -c release --arch $A --product MacShield; done
+BIN=build/MacShield-universal
+mkdir -p build
+lipo -create -output "$BIN" \
+    "$(swift build -c release --arch arm64 --show-bin-path)/MacShield" \
+    "$(swift build -c release --arch x86_64 --show-bin-path)/MacShield"
+lipo -info "$BIN"
 
 APP=build/MacShield.app
-rm -rf build
+rm -rf "$APP" build/*.zip build/*.dmg
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/MacShield"
 sed -e "s/__VERSION__/$VERSION/g" -e "s/__BUILD__/$BUILD/g" Resources/Info.plist > "$APP/Contents/Info.plist"
@@ -45,5 +51,6 @@ ln -s /Applications "$DMG_DIR/Программы"
 hdiutil create -volname "MacShield $VERSION" -srcfolder "$DMG_DIR" -ov -format UDZO "build/MacShield-$VERSION.dmg" >/dev/null
 rm -rf "$DMG_DIR"
 
+rm -f "$BIN"
 ls -lh build/
 echo "== Готово: build/MacShield-$VERSION.dmg"
