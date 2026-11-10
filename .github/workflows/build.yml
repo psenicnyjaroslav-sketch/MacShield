@@ -1,0 +1,60 @@
+# Сборка и проверка MacShield на Mac с Apple Silicon (GitHub Actions)
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версии
+        run: |
+          sw_vers
+          uname -m
+          xcodebuild -version || true
+          swift --version
+
+      - name: Тесты ядра
+        run: swift test 2>&1 | tail -40
+
+      - name: Сборка MacShield.app и DMG
+        run: |
+          chmod +x scripts/build_app.sh
+          scripts/build_app.sh
+
+      - name: Проверка на настоящей macOS — версия
+        run: build/MacShield.app/Contents/MacOS/MacShield --version
+
+      - name: Проверка — сырые ответы системных команд
+        run: build/MacShield.app/Contents/MacOS/MacShield --diagnose || true
+
+      - name: Проверка — «Проверить Mac»
+        run: build/MacShield.app/Contents/MacOS/MacShield --audit || true
+
+      - name: Проверка — «Кто подключён сейчас»
+        run: build/MacShield.app/Contents/MacOS/MacShield --connections || true
+
+      - name: Проверка — «Поиск следов взлома» (без пароля)
+        run: build/MacShield.app/Contents/MacOS/MacShield --hunt 3 || true
+
+      - name: Проверка — одна фоновая проверка слежения
+        run: |
+          build/MacShield.app/Contents/MacOS/MacShield --monitor || true
+          cat ~/Library/Application\ Support/MacShield/monitor.log || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MacShield-dmg
+          path: build/MacShield-*.dmg
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MacShield-zip
+          path: build/MacShield-*.zip

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ru</string>
+	<key>CFBundleName</key>
+	<string>MacShield</string>
+	<key>CFBundleDisplayName</key>
+	<string>MacShield</string>
+	<key>CFBundleIdentifier</key>
+	<string>ru.macshield.app</string>
+	<key>CFBundleExecutable</key>
+	<string>MacShield</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticTermination</key>
+	<false/>
+	<key>NSHumanReadableCopyright</key>
+	<string>MacShield — защита Mac от удалённого взлома</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>MacShield показывает системное окно для ввода пароля администратора и уведомления о тревогах.</string>
+</dict>
+</plist>
