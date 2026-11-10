@@ -37,8 +37,8 @@ struct RemoteAccessView: View {
                                     Text(t.target).font(.headline)
                                     if !t.pids.isEmpty { Text("работает сейчас").font(.caption.bold()).foregroundColor(Color(nsColor: .systemRed)) }
                                 }
-                                ForEach(t.details.sorted(by: { $0.key < $1.key }), id: \.key) { k, v in
-                                    Text("\(k): \(v.replacingOccurrences(of: "\n", with: ", "))").font(.callout).foregroundColor(.secondary)
+                                ForEach(t.details.sorted(by: { $0.key < $1.key }), id: \.key) { pair in
+                                    Text("\(pair.key): \(pair.value.replacingOccurrences(of: "\n", with: ", "))").font(.callout).foregroundColor(.secondary)
                                         .lineLimit(2).truncationMode(.middle)
                                 }
                             }
@@ -177,7 +177,7 @@ struct NotifyView: View {
         .frame(width: 640, height: 720)
     }
 
-    private func background(_ work: @escaping () throws -> String) {
+    private func runTask(_ work: @escaping () throws -> String) {
         working = true; status = ""
         DispatchQueue.global(qos: .userInitiated).async {
             let res: (String, Level)
@@ -188,7 +188,7 @@ struct NotifyView: View {
 
     private func check() {
         let t = token
-        background { "Бот найден: \(try MaxAPI.me(token: t))" }
+        runTask { "Бот найден: \(try MaxAPI.me(token: t))" }
     }
     private func findChats() {
         let t = token
@@ -212,14 +212,14 @@ struct NotifyView: View {
     }
     private func testMax() {
         let c = cfg.max, t = token
-        background {
+        runTask {
             try MaxAPI.send(c, token: t, text: "✅ MacShield: проверка уведомлений\nКомпьютер: \(MacHost.name)\nЕсли вы видите это сообщение — тревоги будут приходить сюда.")
             return "Пробное сообщение отправлено в MAX"
         }
     }
     private func testMail() {
         let m = cfg.mail, p = mailPass, r = model.runner
-        background {
+        runTask {
             try Mailer.send(m, password: p, subject: "MacShield: проверка уведомлений — \(MacHost.name)",
                             body: "Если вы видите это письмо — тревоги MacShield будут приходить сюда.", runner: r)
             return "Пробное письмо отправлено"
