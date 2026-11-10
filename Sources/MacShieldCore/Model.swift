@@ -91,8 +91,12 @@ public enum Paths {
 }
 
 public enum MacHost {
+    /// Имя компьютера без обращения к сети: ProcessInfo.hostName опрашивает Bonjour,
+    /// и macOS 15+ из-за этого спрашивает разрешение на доступ к локальной сети.
     public static var name: String {
-        let n = ProcessInfo.processInfo.hostName
+        var buf = [CChar](repeating: 0, count: 256)
+        guard gethostname(&buf, buf.count) == 0 else { return "Mac" }
+        let n = String(cString: buf)
         return n.hasSuffix(".local") ? String(n.dropLast(6)) : n
     }
     public static var user: String { NSUserName() }

@@ -80,6 +80,8 @@ struct MainView: View {
                 .foregroundColor(model.notifyText == "не настроены" ? Color(nsColor: .systemOrange) : Color(nsColor: .systemGreen))
             Label("В карантине: \(model.quarantineCount)", systemImage: "archivebox")
             Label("Mac: \(MacHost.name)", systemImage: "laptopcomputer")
+                .truncationMode(.middle)
+                .frame(maxWidth: 220, alignment: .leading)
             Spacer()
             if let b = model.busy {
                 ProgressView().controlSize(.small)
@@ -87,6 +89,7 @@ struct MainView: View {
             }
         }
         .font(.callout.weight(.medium))
+        .lineLimit(1)
         .padding(.horizontal, 14).padding(.vertical, 10)
     }
 

@@ -30,6 +30,8 @@
 	<false/>
 	<key>NSHumanReadableCopyright</key>
 	<string>MacShield — защита Mac от удалённого взлома</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>MacShield проверяет сетевые подключения к этому Mac.</string>
 	<key>NSAppleEventsUsageDescription</key>
 	<string>MacShield показывает системное окно для ввода пароля администратора и уведомления о тревогах.</string>
 </dict>

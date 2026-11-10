@@ -141,13 +141,13 @@ struct HuntView: View {
             TableColumn("Тип") { f in Text(f.kind.rawValue) }
                 .width(min: 90, ideal: 110, max: 150)
             TableColumn("Объект (щелчок — показать в Finder)") { f in ObjectCell(finding: f) { revealFinding(f) } }
-                .width(min: 220, ideal: 360)
+                .width(min: 220, ideal: 330)
             TableColumn("Причины") { f in
                 Text(f.reasons.joined(separator: "; "))
                     .lineLimit(2)
                     .help(f.reasons.joined(separator: "\n"))
             }
-            .width(min: 260, ideal: 420)
+            .width(min: 240, ideal: 380)
         }
         .contextMenu(forSelectionType: Finding.ID.self) { ids in
             if let f = hm.findings.first(where: { ids.contains($0.id) }) {
