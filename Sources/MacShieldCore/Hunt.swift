@@ -365,7 +365,7 @@ public final class Hunter {
         let procs = Processes.list(r)
         all += scoreProcesses(procs)
         let listening = Network.parseNetstatListening(r.run("/usr/sbin/netstat", ["-anv", "-p", "tcp"]).stdout)
-        var conns = Network.parseLsof(r.run("/usr/sbin/lsof", ["-nP", "-iTCP", "-sTCP:ESTABLISHED"], timeout: 60).stdout)
+        var conns = Network.parseLsof(r.run("/usr/sbin/lsof", ["+c", "0", "-nP", "-iTCP", "-sTCP:ESTABLISHED"], timeout: 60).stdout)
 
         rep.say("Разрешения на запись экрана и управление Mac…", .info)
         let grants = TCC.read(r)
@@ -412,7 +412,7 @@ public final class Hunter {
             let script = """
             echo '@@BTM'; sfltool dumpbtm 2>&1
             echo '@@CRON'; for f in /usr/lib/cron/tabs/*; do [ -f "$f" ] && { echo "## $(basename "$f")"; cat "$f"; }; done 2>/dev/null
-            echo '@@LSOF'; lsof -nP -iTCP -sTCP:ESTABLISHED 2>/dev/null
+            echo '@@LSOF'; lsof +c 0 -nP -iTCP -sTCP:ESTABLISHED 2>/dev/null
             echo '@@END'
             """
             let out = r.runAsAdmin(script: script, prompt: "MacShield ищет следы взлома во всей системе.")

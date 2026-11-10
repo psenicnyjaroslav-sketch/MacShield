@@ -23,6 +23,10 @@ final class AppModel: ObservableObject {
     init() {
         intro()
         refreshStatus()
+        // демонстрационный запуск для снимков экрана при сборке (GitHub Actions)
+        let args = CommandLine.arguments
+        if args.contains("--demo-audit") { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.audit() } }
+        if args.contains("--demo-hunt") { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.sheet = .hunt } }
         // если приложение перенесли в другую папку — обновить путь у фонового слежения
         if let exe = Bundle.main.executablePath {
             let r = runner

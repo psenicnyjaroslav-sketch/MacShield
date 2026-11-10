@@ -69,6 +69,8 @@ public final class RemoteToolsScanner {
             tools[t] = info
         }
         for p in processes ?? Processes.list(r) {
+            // системные службы Apple (например, parsecd — подсказки Spotlight) — не программы удалённого доступа
+            if Signatures.isSystemPath(p.path) || !p.path.hasPrefix("/") { continue }
             guard let t = RemoteTools.match(p.path) else { continue }
             var info = get(t)
             if !info.pids.contains(p.pid) { info.pids.append(p.pid) }
@@ -93,7 +95,7 @@ public final class ConnectionsReport {
 
     public func run(_ rep: Reporter) {
         rep.head("Кто подключён сейчас")
-        let lsof = r.run("/usr/sbin/lsof", ["-nP", "-iTCP", "-sTCP:ESTABLISHED,LISTEN"], timeout: 60).stdout
+        let lsof = r.run("/usr/sbin/lsof", ["+c", "0", "-nP", "-iTCP", "-sTCP:ESTABLISHED,LISTEN"], timeout: 60).stdout
         let conns = Network.parseLsof(lsof)
         let listening = Network.parseNetstatListening(r.run("/usr/sbin/netstat", ["-anv", "-p", "tcp"]).stdout)
         let est = conns.filter { $0.state == "ESTABLISHED" }

@@ -21,7 +21,7 @@ public final class EvidenceCollector {
         last -500 > "$D/история_входов.txt" 2>&1 && step 'история входов: история_входов.txt'
         echo '=== Что работает сейчас'
         ps auxww > "$D/процессы.txt" 2>&1 && step 'процессы: процессы.txt'
-        lsof -nP -i > "$D/сеть_соединения.txt" 2>&1 && step 'сетевые соединения всех программ: сеть_соединения.txt'
+        lsof +c 0 -nP -i > "$D/сеть_соединения.txt" 2>&1 && step 'сетевые соединения всех программ: сеть_соединения.txt'
         netstat -anv > "$D/сеть_netstat.txt" 2>&1
         launchctl list > "$D/launchctl_list.txt" 2>&1
         launchctl print-disabled system > "$D/launchd_disabled.txt" 2>&1

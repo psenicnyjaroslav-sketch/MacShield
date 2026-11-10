@@ -53,6 +53,26 @@ jobs:
           build/MacShield.app/Contents/MacOS/MacShield --monitor || true
           cat ~/Library/Application\ Support/MacShield/monitor.log || true
 
+      - name: Снимки экрана работающего приложения
+        run: |
+          mkdir -p shots
+          open -n build/MacShield.app --args --demo-audit || true
+          sleep 30
+          screencapture -x shots/main.png || true
+          pkill -x MacShield || true
+          sleep 3
+          open -n build/MacShield.app --args --demo-hunt || true
+          sleep 120
+          screencapture -x shots/hunt.png || true
+          pkill -x MacShield || true
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MacShield-shots-${{ matrix.os }}
+          path: shots/*.png
+          if-no-files-found: warn
+
       - uses: actions/upload-artifact@v4
         with:
           name: MacShield-dmg-${{ matrix.os }}

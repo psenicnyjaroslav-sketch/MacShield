@@ -113,7 +113,7 @@ public final class Monitor {
         let procs = Processes.list(r)
         let tools = RemoteToolsScanner(runner: r).scan(processes: procs, launchItems: items, permissions: [])
         let listening = Network.parseNetstatListening(r.run("/usr/sbin/netstat", ["-anv", "-p", "tcp"]).stdout)
-        let conns = Network.parseLsof(r.run("/usr/sbin/lsof", ["-nP", "-iTCP", "-sTCP:ESTABLISHED"], timeout: 40).stdout)
+        let conns = Network.parseLsof(r.run("/usr/sbin/lsof", ["+c", "0", "-nP", "-iTCP", "-sTCP:ESTABLISHED"], timeout: 40).stdout)
         let profiles = Parse.profilesCount(r.run("/usr/bin/profiles", ["list"]).all)
         let sshLog = r.run("/usr/bin/log", ["show", "--last", "2m", "--style", "compact",
                                             "--predicate", "process == \"sshd\" OR process == \"sshd-session\""], timeout: 40).stdout

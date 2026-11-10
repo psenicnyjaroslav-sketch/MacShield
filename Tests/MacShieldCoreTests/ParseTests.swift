@@ -78,6 +78,20 @@ final class ParseTests: XCTestCase {
         XCTAssertEqual(Hunter.oddLocation("/Users/a/Library/.hidden/agent"), "лежит в скрытой папке")
         XCTAssertNil(Hunter.oddLocation("/Applications/Zoom.app/Contents/MacOS/zoom"))
     }
+    func testAppleParsecIsNotRemoteTool() {
+        // parsecd — служба подсказок Spotlight (Apple), а не программа Parsec
+        let procs = [ProcessInfoLite(pid: 10, ppid: 1, user: "a", path: "/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd", args: ""),
+                     ProcessInfoLite(pid: 11, ppid: 1, user: "a", path: "/Applications/Parsec.app/Contents/MacOS/parsecd", args: "")]
+        let tools = RemoteToolsScanner(runner: FakeRunner()).scan(processes: procs, launchItems: [], permissions: [])
+        let parsec = tools.first { $0.name == "Parsec" }
+        XCTAssertEqual(parsec?.pids, [11])
+    }
+    func testLsofFullCommandNames() {
+        let out = "COMMAND PID USER FD TYPE DEVICE SIZE/OFF NODE NAME\nTeamViewer\\x20Service 300 root 9u IPv4 0x1 0t0 TCP 10.0.0.2:5938->5.6.7.8:443 (ESTABLISHED)"
+        let c = Network.parseLsof(out)
+        XCTAssertEqual(c.first?.command, "TeamViewer Service")
+        XCTAssertEqual(RemoteTools.match(c.first?.command ?? ""), "TeamViewer")
+    }
     func testBTM() {
         let s = """
          #1:

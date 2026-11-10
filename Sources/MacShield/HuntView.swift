@@ -101,6 +101,11 @@ struct HuntView: View {
         .padding(16)
         .frame(width: 1180, height: 760)
         .sheet(item: $detail) { f in FindingDetailView(finding: f) }
+        .onAppear {
+            if CommandLine.arguments.contains("--demo-hunt") {
+                hm.scan(HuntOptions(days: 3, scanFiles: false, deep: false), runner: model.runner)
+            }
+        }
         .alert(confirmTitle, isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil } })) {
             Button(confirm?.stopOnly == true ? "Остановить" : "В карантин", role: .destructive) {
                 if let c = confirm { hm.act(c.items, stopOnly: c.stopOnly, model: model) }

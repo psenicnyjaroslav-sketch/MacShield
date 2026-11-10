@@ -32,7 +32,7 @@ public enum CLI {
             ("/usr/bin/dscl", [".", "-read", "/Groups/admin", "GroupMembership"]),
             ("/usr/bin/profiles", ["status", "-type", "enrollment"]), ("/usr/bin/profiles", ["list"]),
             ("/usr/bin/defaults", ["read", "/Library/Preferences/com.apple.SoftwareUpdate"]),
-            ("/usr/sbin/netstat", ["-anv", "-p", "tcp"]), ("/usr/sbin/lsof", ["-nP", "-iTCP", "-sTCP:ESTABLISHED,LISTEN"]),
+            ("/usr/sbin/netstat", ["-anv", "-p", "tcp"]), ("/usr/sbin/lsof", ["+c", "0", "-nP", "-iTCP", "-sTCP:ESTABLISHED,LISTEN"]),
             ("/bin/ps", ["-axww", "-o", "pid=,ppid=,user=,comm="]),
             ("/usr/bin/codesign", ["-dv", "--verbose=2", "/System/Applications/Calculator.app"]),
             ("/usr/bin/codesign", ["-dv", "--verbose=2", "/bin/ls"]),

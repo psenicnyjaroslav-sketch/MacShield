@@ -220,7 +220,7 @@ public final class Auditor {
                                       (s.criticalInstall, "установка срочных исправлений безопасности"),
                                       (s.configDataInstall, "обновление защиты XProtect")]
         for (v, name) in upd {
-            if v == false { rep.say("Выключена \(name)", .bad) }
+            if v == false { rep.say("Выключено: \(name)", .bad) }
         }
         if upd.allSatisfy({ $0.0 != false }) { rep.say("Автоматические обновления безопасности включены", .ok) }
         if s.autoInstallMacOS != true { rep.say("Обновления macOS не устанавливаются сами — ставьте их вручную (Настройки → Основные → Обновление ПО)", .info) }
